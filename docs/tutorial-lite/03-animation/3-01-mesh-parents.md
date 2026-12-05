@@ -174,15 +174,14 @@ async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Pr
 }
 ```
 
-<iframe src="https://liteplayground.babylonjs.com/v/1.39.0/snippet/BY4KF1/v/0?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/snippet/BY4KF1/v/9?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 3-01 メッシュの親子関係 / 応用：親子ボックス＋ローカル/ワールド座標軸ビューア"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground・エンジン v1.39.0 固定）: https://liteplayground.babylonjs.com/v/1.39.0/snippet/BY4KF1/v/0
-> — このスニペットは省略した `showWorldAxes` 内で **v1.39.2 以前の `addFacingBillboardSystem`** を呼んでいるため、
-> プレビューとリンクは**バージョン別 Playground（`/v/1.39.0/`）に固定**しています
-> （最新版エンジンでは import エラー。`addBillboardSystemToScene(scene, system)` に置き換えれば最新版でも動きます）。
+> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/BY4KF1/v/9
+> — 省略した `showWorldAxes` 内のビルボード登録を、v1.39.3 の改名（`addFacingBillboardSystem` → `addBillboardSystemToScene`）に
+> 合わせて保存し直した版です。改名前の版は [v/0](https://liteplayground.babylonjs.com/v/1.39.0/snippet/BY4KF1/v/0)（エンジン v1.39.0 固定）に残しています。
 >
 > **省略した補助関数**（完全版は Playground 参照）：
 > - `orientYAxisTo(node, dir)` — `+Y` 軸を単位ベクトル `dir` へ向ける最短弧クォータニオンを設定（`rotationQuaternion.set`）。Lite に `fromUnitVectors` 相当が無いため自前実装。

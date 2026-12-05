@@ -234,15 +234,14 @@ async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Pr
 }
 ```
 
-<iframe src="https://liteplayground.babylonjs.com/v/1.28.0/snippet/X79RM0/v/10?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/snippet/X79RM0/v/11?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 2-09 メッシュをコピー / 村を配置する"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground・エンジン v1.28.0 固定）: https://liteplayground.babylonjs.com/v/1.28.0/snippet/X79RM0/v/10
-> — このスニペットは **v1.28.0 以前の `mat4Compose` のまま**保存されているため、プレビューとリンクは
-> **バージョン別 Playground（`/v/1.28.0/`）に固定**しています（v1.29.0 で `composeMat4` に改名され、
-> 最新版エンジンでは import エラーになるため。上記コードが最新版に対する正です）。
+> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/X79RM0/v/11
+> — v1.29.0 の改名（`mat4Compose` → `composeMat4`）に合わせて保存し直した版です。
+> 改名前の `mat4Compose` 版は [v/10](https://liteplayground.babylonjs.com/v/1.28.0/snippet/X79RM0/v/10)（エンジン v1.28.0 固定）に残しています。
 >
 > 本家の `createInstance` は 17 個の `InstancedMesh` を作りますが、Lite ではタイプごとに 1 プール
 > （＝box / roof それぞれ 1 本の thin instance バッファ）へ集約されるため、ドローコールはさらに少なくなります。
