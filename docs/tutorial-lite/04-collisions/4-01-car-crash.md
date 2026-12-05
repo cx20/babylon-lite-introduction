@@ -8,7 +8,7 @@
 
 **Lite 移植時の注意点**：
 
-- **`StandardMaterial.wireframe` が無い** — マテリアル1つでメッシュをワイヤー表示に切り替えるフラグは v1.28.0 でも未実装です。`hitBox` の 12 辺を**極細円柱**で描く枠線（`createWireBox`）で代用し、`disableLighting` のフラット白でワイヤーフレームの見た目に寄せます（3-07 の線分と同じ手口）。なお **line-list トポロジ自体は v1.17.0 の公開ラインシステム API で対応**したため、12 辺を `createLineSystem(engine, { lines })` の 1 メッシュで引く書き方も可能になりました（`wireframe` フラグの代わりに辺を自前で列挙する点は変わりません）。
+- **`StandardMaterial.wireframe` が無い** — マテリアル1つでメッシュをワイヤー表示に切り替えるフラグは v1.43.1 でも未実装です。`hitBox` の 12 辺を**極細円柱**で描く枠線（`createWireBox`）で代用し、`disableLighting` のフラット白でワイヤーフレームの見た目に寄せます（3-07 の線分と同じ手口）。なお **line-list トポロジ自体は v1.17.0 の公開ラインシステム API で対応**したため、12 辺を `createLineSystem(engine, { lines })` の 1 メッシュで引く書き方も可能になりました（`wireframe` フラグの代わりに辺を自前で列挙する点は変わりません）。
 - **`mesh.intersectsMesh` が無い** — ワールド AABB 同士の重なり判定（`overlapAABB`）を自前実装します。本家 `intersectsMesh` の既定（バウンディングボックス判定）に相当します。
 - **glTF ルートの x 軸反転に注意** — Lite の `loadGltf` は RH→LH 変換のため glTF ルート（`__root__`）に **x 軸スケール `-1`** を入れます。したがって glTF 配下のノード（車・Xbot）は **`world x = -(local x)`**。一方、枠線の箱はシーン直下に置くのでワールド座標そのままです。**片方だけ反転を揃えないと、箱は右・人と車は左** のようにズレます。
 

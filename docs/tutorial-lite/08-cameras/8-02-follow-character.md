@@ -62,7 +62,7 @@ bake クォータニオン合成／`world yaw φ` と x 反転変換／コンテ
  ********************************************************************/
 import {
     addBillboardSpriteIndex,
-    addFacingBillboardSystem,
+    addBillboardSystemToScene,
     addToScene,
     createEngine,
     createFacingBillboardSystem,
@@ -224,7 +224,7 @@ async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Pr
             sizeWorld: [1, 1],
         });
     }
-    addFacingBillboardSystem(scene, trees);
+    addBillboardSystemToScene(scene, trees); // v1.39.3〜（旧 addFacingBillboardSystem）
 
     // 巡回＋FollowCamera 追跡（本家 onBeforeRenderObservable 相当）
     let distance = 0;
@@ -297,12 +297,15 @@ main().catch((error: unknown) => {
 
 ## 動作サンプル
 
-<iframe src="https://liteplayground.babylonjs.com/snippet/O42L06/v/3?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/v/1.39.0/snippet/O42L06/v/3?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 8-02 キャラを追う（FollowCamera エミュレーション）"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/O42L06/v/3
+> 動作確認済みサンプル（Lite Playground・エンジン v1.39.0 固定）: https://liteplayground.babylonjs.com/v/1.39.0/snippet/O42L06/v/3
+> — このスニペットは **v1.39.2 以前の `addFacingBillboardSystem` のまま**保存されているため、プレビューとリンクは
+> **バージョン別 Playground（`/v/1.39.0/`）に固定**しています（v1.39.3 で `addBillboardSystemToScene` に改名され、
+> 最新版エンジンでは import エラーになるため。上記コードが最新版に対する正です）。
 >
 > 村を巡回する Xbot を、カメラが慣性を持って滑らかに追跡します。Lite に `FollowCamera` は無いので、**`FreeCamera`（位置＋注視点の `ObservableVec3`）を土台に本家 `FollowCamera._follow()` の平滑化アルゴリズム（目標位置へ加速度・最高速度でなます）を再実装**します。8-01 の剛体的な肩越し追従に対し、転回時にカメラが遅れて回り込む慣性のある追跡になるのが違いです。本家 `FollowCamera` そのものではなく代替実装のため、判定は △ です。
 

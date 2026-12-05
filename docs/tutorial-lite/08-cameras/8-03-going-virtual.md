@@ -4,7 +4,7 @@
 
 **目的**：WebXR で VR 表示にする。
 
-**Lite 対応状況**（v1.28.0 ソースで確認）：
+**Lite 対応状況**（v1.43.1 ソースで確認）：
 
 - **v1.25.0 で WebXR サポートが入りました**（[#537](https://github.com/BabylonJS/Babylon-Lite/pull/537)）。
   `enterXr` / `exitXr`、両眼カメラ（`createXrCamera` / `updateXrCameraForView`）、入力（`createXrInputManager` /
@@ -15,6 +15,7 @@
   `XRGPUBinding` を前提**にしており、これを実装したブラウザがまだ存在しないためです。
   ソース自身が *"Requires the **draft** WebXR/WebGPU binding (`XRGPUBinding`), which no browser implements yet"* と明記し、
   `isWebGpuXrSupported()` は**現状すべての環境で `false`** を返します（`enterXr` はその場合に例外を投げます）。
+  この記述と前提は **v1.43.1 でも変わっていません**。
 - したがって本章の判定は **✕ 据え置き**です。実装は「先行実装（forward-looking）」であり、
   **今 VR を届けたい用途では引き続き Babylon.js（WebGL の WebXR 経路）が適しています**。
 

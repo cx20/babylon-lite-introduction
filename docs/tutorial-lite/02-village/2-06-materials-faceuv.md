@@ -4,7 +4,7 @@
 
 **目的**：1 枚のテクスチャアトラス（横に並んだ正面/右/背面/左の 4 コマ）を、box の各側面に別々に貼る。
 Babylon.js の `MeshBuilder.CreateBox({ faceUV, wrap: true })` のうち、**`faceUV` / `wrap` に相当する機能は
-`createBox` には無い**ことが確認できました（v1.28.0 時点）。
+`createBox` には無い**ことが確認できました（v1.43.1 時点）。
 なお **v1.16.0 で非一様な寸法には対応**し、`createBox(engine, options)` は数値の一辺長に加えて
 `{ width, height, depth }`（`size` を各軸が上書き）を受け取れるようになりました。
 面ごとの UV 割り当てだけが引き続き無いため、本章の自作ヘルパーは有効です。

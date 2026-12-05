@@ -27,7 +27,7 @@ function animateWheelRotationY(wheel: Mesh, durationSeconds = 1): void {
 
 async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Promise<SceneContext> {
   const scene = createSceneContext(engine);
-  scene.clearColor = [1, 1, 1, 1]; // 元サンプルの白背景に合わせる
+  scene.clearColor = { r: 1, g: 1, b: 1, a: 1 }; // 元サンプルの白背景に合わせる（型は GPUColorDict）
 
   const camera = createArcRotateCamera(-Math.PI / 2, Math.PI / 2.5, 1.5, { x: 0, y: 0, z: 0 });
   scene.camera = camera;

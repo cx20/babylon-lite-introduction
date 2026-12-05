@@ -156,13 +156,13 @@ function buildGround(engine: EngineContext): Mesh {
   `places` の 17 件を全戸インスタンス化すれば、描画結果は本家と同じ 17 軒です。
 - **呼び出し順の制約**：`createHierarchyInstancePool` は「**`setParent` 済み 〜 `registerScene()` より前**」に呼ぶこと。
   テンプレート各メッシュの `worldMatrix` スナップショットからルート相対行列を計算するためです。
-- インスタンスの姿勢は node の `rotation` / `position` ではなく**ワールド行列**で渡します。`mat4Compose`（T·R·S）を使い、
+- インスタンスの姿勢は node の `rotation` / `position` ではなく**ワールド行列**で渡します。`composeMat4`（T·R·S。**v1.29.0 で `mat4Compose` から改名**）を使い、
   `rotation.y = θ` は四元数 `(0, sin(θ/2), 0, cos(θ/2))` に変換します。
 - 数戸程度なら前半の `cloneTransformNode(house)` でも複製できます（node として `position` / `rotation` を本家同様に扱える）。
   本章のテーマは `createInstance` の描画効率なので、ここでは thin instance プールを採用しています。
   実行時に動かすなら `setHierarchyInstanceMatrix` / `removeHierarchyInstance` も使えます。
 
-追加 import：`createHierarchyInstancePool, addHierarchyInstance, mat4Compose`（＋型 `Mat4`）
+追加 import：`createHierarchyInstancePool, addHierarchyInstance, composeMat4`（＋型 `Mat4`）
 
 ```typescript
 // buildHouse / buildBox / buildRoof / buildGround / createWrappedBox は 2-09 前半のものを流用
@@ -174,11 +174,11 @@ type Place = readonly [number, number, number, number];
 /**
  * 本家 houses[i] の rotation.y / position.x / position.z 相当の
  * インスタンス用ワールド行列。rotation.y = θ の四元数は (0, sin(θ/2), 0, cos(θ/2))。
- * mat4Compose(tx, ty, tz, qx, qy, qz, qw, sx, sy, sz)
+ * composeMat4(tx, ty, tz, qx, qy, qz, qw, sx, sy, sz) … v1.28.0 までは mat4Compose
  */
 function placeMatrix(rotY: number, x: number, z: number): Mat4 {
   const half = rotY / 2;
-  return mat4Compose(x, 0, z, 0, Math.sin(half), 0, Math.cos(half), 1, 1, 1);
+  return composeMat4(x, 0, z, 0, Math.sin(half), 0, Math.cos(half), 1, 1, 1);
 }
 
 async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Promise<SceneContext> {
@@ -234,12 +234,15 @@ async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Pr
 }
 ```
 
-<iframe src="https://liteplayground.babylonjs.com/snippet/X79RM0/v/10?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/v/1.28.0/snippet/X79RM0/v/10?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 2-09 メッシュをコピー / 村を配置する"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/X79RM0/v/10
+> 動作確認済みサンプル（Lite Playground・エンジン v1.28.0 固定）: https://liteplayground.babylonjs.com/v/1.28.0/snippet/X79RM0/v/10
+> — このスニペットは **v1.28.0 以前の `mat4Compose` のまま**保存されているため、プレビューとリンクは
+> **バージョン別 Playground（`/v/1.28.0/`）に固定**しています（v1.29.0 で `composeMat4` に改名され、
+> 最新版エンジンでは import エラーになるため。上記コードが最新版に対する正です）。
 >
 > 本家の `createInstance` は 17 個の `InstancedMesh` を作りますが、Lite ではタイプごとに 1 プール
 > （＝box / roof それぞれ 1 本の thin instance バッファ）へ集約されるため、ドローコールはさらに少なくなります。

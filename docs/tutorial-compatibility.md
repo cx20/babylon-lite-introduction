@@ -51,7 +51,7 @@ Babylon.js 公式の [Getting Started](https://doc.babylonjs.com/features/introd
 | 2-06 | [マテリアル（面ごと/faceUV）](https://doc.babylonjs.com/features/introductionToFeatures/chap2/face_material) | △ | **box の faceUV/wrap は `createBox` 非対応**（**`width`/`height`/`depth` は v1.16.0 で対応**）。公開 API `createMeshFromData` に本家 boxBuilder の wrap:true ロジックを逐語移植した自作 `createWrappedBox` で再現可能（検証済み：一軒家／Semi Detached House） |
 | 2-07 | [リファクタリング（関数化）](https://zenn.dev/chomado/books/babylonjs-tutorial-ja/viewer/2-07) | ○ | 純粋な JS 設計、エンジン非依存 |
 | 2-08 | [メッシュを結合](https://doc.babylonjs.com/features/introductionToFeatures/chap2/combine) | △ | **`Mesh.MergeMeshes` 相当は無し**（コード検索 0 件）。`CSG2` union／thin instances／手動頂点結合で代替 |
-| 2-09 | [メッシュをコピー](https://doc.babylonjs.com/features/introductionToFeatures/chap2/copies) | ○ | Thin Instances✅／`cloneTransformNode`✅。※BJS `InstancedMesh` API は🚫→thin instance で代替 |
+| 2-09 | [メッシュをコピー](https://doc.babylonjs.com/features/introductionToFeatures/chap2/copies) | ○ | Thin Instances✅／`cloneTransformNode`✅。※BJS `InstancedMesh` API は🚫→thin instance で代替。※配置行列の `mat4Compose` は **v1.29.0 で `composeMat4` に改名** |
 | 2-10 | [Viewer のカメラ変更](https://doc.babylonjs.com/features/introductionToFeatures/chap2/viewer2) | ○ | `ArcRotateCamera`（orbit/zoom/pan/inertia）✅ |
 | 2-11 | [Web アプリ レイアウト](https://doc.babylonjs.com/features/introductionToFeatures/chap2/app2) | ○ | HTML/CSS 層。canvas 埋め込みのみでエンジン制約なし |
 
@@ -73,7 +73,7 @@ Babylon.js 公式の [Getting Started](https://doc.babylonjs.com/features/introd
 | 章 | タイトル | 判定 | 根拠・代替手段 |
 |---|---|:--:|---|
 | 4-00 | [コリジョン回避](https://doc.babylonjs.com/features/introductionToFeatures/chap4) | — | 導入 |
-| 4-01 | [車の衝突事故を回避する](https://doc.babylonjs.com/features/introductionToFeatures/chap4/mesh_intersect) | △ | **`intersectsMesh` は—**（AABB の重なり判定を自作）。**`material.wireframe` も—**（v1.28.0 でも無し。本サンプルは 12 辺を細円柱で描画。**line-list 自体は v1.17.0 の `createLineSystem` で対応**したため辺の列挙で代替可）。歩行キャラは `Xbot.glb` に置換。`loadGltf` は glTF ルートに x スケール `-1` を入れるため、判定はローカル座標へ揃える。Ray Casting/Picking（✅）でより厳密な判定も可。物理は Havok V2 サブセット（⚡） |
+| 4-01 | [車の衝突事故を回避する](https://doc.babylonjs.com/features/introductionToFeatures/chap4/mesh_intersect) | △ | **`intersectsMesh` は—**（AABB の重なり判定を自作）。**`material.wireframe` も—**（v1.43.1 でも無し。本サンプルは 12 辺を細円柱で描画。**line-list 自体は v1.17.0 の `createLineSystem` で対応**したため辺の列挙で代替可）。歩行キャラは `Xbot.glb` に置換。`loadGltf` は glTF ルートに x スケール `-1` を入れるため、判定はローカル座標へ揃える。Ray Casting/Picking（✅）でより厳密な判定も可。物理は Havok V2 サブセット（⚡） |
 
 ### 第5部：環境改善
 
@@ -82,7 +82,7 @@ Babylon.js 公式の [Getting Started](https://doc.babylonjs.com/features/introd
 | 5-00 | [より良い環境に](https://doc.babylonjs.com/features/introductionToFeatures/chap5) | — | 導入 |
 | 5-01 | [遠くの丘](https://doc.babylonjs.com/features/introductionToFeatures/chap5/hills) | ○ | `createGroundFromHeightMap`✅（GPU テクスチャ→頂点変位）。※第1引数に `engine` が要り、戻り値は `Promise<Mesh>` の async。画像は絶対 URL で指定。※`hasAlpha` 相当の透過は **v1.22.0 から `setStandardOpacityTexture(mat, tex)`**（旧 `mat.opacityTexture =` は代入不可） |
 | 5-02 | [頭上の空](https://doc.babylonjs.com/features/introductionToFeatures/chap5/sky) | ○ | **`loadSkybox(scene, baseUrl, ext, size)`** で本家の `CreateBox`＋`CubeTexture`(SKYBOX_MODE)＋`backFaceCulling=false` を一発置換✅。IBL 環境光まで要るなら `loadEnvironment`（`brdfUrl` 必須）。`camera.upperBetaLimit` も**あり**（`setCameraLimits` 経由が作法） |
-| 5-03 | [木のスプライト](https://doc.babylonjs.com/features/introductionToFeatures/chap5/trees) | △ | **Sprites は部分対応（⚡）**：`loadSpriteAtlas`＋`createFacingBillboardSystem`／`createAxisLockedBillboardSystem`（cutout）で代替可。**フレームアニメも `playBillboardSpriteAnimation`＋`SpriteAnimationManager` で対応**。`SpriteManager` / `Sprite` クラスそのものは無し。※`gridSize` は分割数でなく**セルのピクセルサイズ** |
+| 5-03 | [木のスプライト](https://doc.babylonjs.com/features/introductionToFeatures/chap5/trees) | △ | **Sprites は部分対応（⚡）**：`loadSpriteAtlas`＋`createFacingBillboardSystem`／`createAxisLockedBillboardSystem`（cutout）で代替可。**フレームアニメも `playBillboardSpriteAnimation`＋`SpriteAnimationManager` で対応**。`SpriteManager` / `Sprite` クラスそのものは無し。※`gridSize` は分割数でなく**セルのピクセルサイズ**。※シーン登録は **v1.39.3 で `addFacingBillboardSystem`／`addAxisLockedBillboardSystem` → `addBillboardSystemToScene` に統合** |
 
 ### 第6部：パーティクル効果
 
@@ -98,7 +98,7 @@ Babylon.js 公式の [Getting Started](https://doc.babylonjs.com/features/introd
 | 章 | タイトル | 判定 | 根拠・代替手段 |
 |---|---|:--:|---|
 | 7-00 | [光と影（導入）](https://doc.babylonjs.com/features/introductionToFeatures/chap7) | — | 導入 |
-| 7-01 | [ライトを灯す](https://doc.babylonjs.com/features/introductionToFeatures/chap7/lights) | ○ | `createPointLight`／`createDirectionalLight`／`createSpotLight`✅ |
+| 7-01 | [ライトを灯す](https://doc.babylonjs.com/features/introductionToFeatures/chap7/lights) | ○ | `createPointLight`／`createDirectionalLight`／`createSpotLight`✅。**v1.30.0 でライトが完全な `SceneNode` に**（`setParent` 可。スケール付きの親でスポットライトが消灯する問題も解消） |
 | 7-02 | [昼から夜へ](https://doc.babylonjs.com/features/introductionToFeatures/chap7/light_gui) | △ | ライト強度のアニメ自体は○。**GUI（`AdvancedDynamicTexture`/slider）は無い**→ HTML の `<input type=range>` 等で代替 |
 | 7-03 | [影を追加](https://doc.babylonjs.com/features/introductionToFeatures/chap7/shadows) | ○ | `registerSceneWithShadowSupport`＋`createEsm/Pcf/Csm…ShadowGenerator`✅、`setShadowTaskCasterMeshes` |
 
@@ -109,7 +109,7 @@ Babylon.js 公式の [Getting Started](https://doc.babylonjs.com/features/introd
 | 8-00 | [世界の見方（導入）](https://doc.babylonjs.com/features/introductionToFeatures/chap8) | — | 導入 |
 | 8-01 | [見回す](https://doc.babylonjs.com/features/introductionToFeatures/chap8/camera) | ○ | `createFreeCamera`＋`attachFreeControl`✅（本家 `UniversalCamera` 相当）。周回は `ArcRotateCamera` |
 | 8-02 | [キャラを追う](https://doc.babylonjs.com/features/introductionToFeatures/chap8/follow) | △ | **`FollowCamera` は無い**→ `camera.parent`（3-07 で確立）＋`setCameraLimits` |
-| 8-03 | [VR の世界へ](https://doc.babylonjs.com/features/introductionToFeatures/chap8/vr) | ✕ | **v1.25.0 で WebXR API が実装**（`enterXr`／両眼カメラ／入力／ハンド／テレポート）。ただし**ドラフト仕様 `XRGPUBinding` 前提で、実装済みブラウザが存在しない**ため実機では動かず判定は据え置き（`isWebGpuXrSupported()` は常に `false`）。「全部入り」の `createDefaultXRExperienceAsync` 相当は無し |
+| 8-03 | [VR の世界へ](https://doc.babylonjs.com/features/introductionToFeatures/chap8/vr) | ✕ | **v1.25.0 で WebXR API が実装**（`enterXr`／両眼カメラ／入力／ハンド／テレポート）。ただし**ドラフト仕様 `XRGPUBinding` 前提で、実装済みブラウザが存在しない**ため実機では動かず判定は据え置き（`isWebGpuXrSupported()` は常に `false`。v1.43.1 でも同じ）。「全部入り」の `createDefaultXRExperienceAsync` 相当は無し |
 
 ---
 
@@ -162,15 +162,77 @@ if (walk) walk.speedRatio = 1.0; // AnimationGroup は既定で自動再生・lo
 
 ---
 
-> 本表は Babylon Lite v1.28.0 の[リポジトリ](https://github.com/BabylonJS/Babylon-Lite)ソースおよび
+> 本表は Babylon Lite v1.43.1 の[リポジトリ](https://github.com/BabylonJS/Babylon-Lite)ソースおよび
 > [Feature Comparison](https://doc.babylonjs.com/lite/02-feature-comparison) に基づく（初版は v1.8 で作成。各章冒頭の
 > 「vX.Y ソースで確認」は当時の確認記録）。各章の API 名・シグネチャは実際のソースで確認済み。Lite は機能追加が続いており、
 > 最新の対応状況は上記を参照のこと。※印は本家との差異に関する補足で、いずれも代替手段を各章に記載している。
 >
+> **v1.28.0 → v1.43.1 の主な変化（本表への影響）**：**判定は全章据え置きだが、API 改名（破壊的変更）により
+> 4 章（2-09 / 5-03 / 8-01 / 8-02）のサンプルコードを差し替え、2 章（3-01 / 7-01）の注記を訂正した**
+> （あわせて 3-04 の `scene.clearColor` を型どおりの `GPUColorDict` に直した。配列でも実行時は通るが、v1.28.0 の時点から型エラーだったもの）。
+> Lite の最新版は **v1.43.1**（npm の `latest` タグ。この間 26 リリースで、v1.31.1 などパッチ版を含む。
+> 別に `release` タグ = `1.39.1`、`preview` タグ = `1.38.0-preview` があるが、通常の `npm install` は `latest` を引く。
+> 誤リリースされた `2.0.0` は依然として欠番のまま versions 一覧に残っている）。
+> 確認は、全章の TypeScript コードブロック 69 個と参照している Playground スニペット 47 本を **v1.28.0 / v1.43.1 双方の
+> 型定義で型チェックして差分を取り**、CHANGELOG の BREAKING CHANGES 14 件を該当 PR・ソースと照合する方法で行った
+> （実機での再実行とスニペットの保存し直しは未実施。**旧 API のまま保存されているスニペット 7 本**は最新版エンジンでは
+> import エラーになるため、プレビューとリンクを**バージョン別 Playground**（`liteplayground.babylonjs.com/v/<バージョン>/…`。
+> 改名前の `1.28.0` / `1.39.0`、5-01 は `1.17.0`）に固定し、各章に注記を付けた）。
+>
+> ①**ビルボードのシーン登録関数が統合・改名された**（v1.39.3 / [#907](https://github.com/BabylonJS/Babylon-Lite/pull/907)、BREAKING）。
+> `addFacingBillboardSystem` / `addAxisLockedBillboardSystem` は **`addBillboardSystemToScene(scene, system)` の 1 本**になり、
+> 旧名は互換エイリアス無しで削除された（テキスト・depth-hosted スプライトも同様に `add…ToScene` へ。対になる
+> `removeBillboardSystemFromScene` / `getSceneBillboardSystems` / `onSceneBillboardSystemsChanged` が追加）。
+> **5-03（3 か所）と、ヤシの木を並べる 8-01・8-02 のコードを差し替え**、ラベル表示に同じ関数を使う 3-01 の手順説明を訂正した。
+> `createFacingBillboardSystem` / `createAxisLockedBillboardSystem` / `addBillboardSprite` / `playBillboardSpriteAnimation` は変わらない。
+>
+> ②**数学 API が一斉に改名された**（v1.29.0 / [#688](https://github.com/BabylonJS/Babylon-Lite/pull/688)、BREAKING）。`mat4Compose` → `composeMat4`、
+> `mat4Identity` → `createIdentityMat4`、`mat4Multiply` → `multiplyMat4`、`mat4FromQuat` → `createMat4FromQuat`、
+> `eulerToQuat` → `eulerXYZToQuatTuple`、`subVec3` → `subtractVec3` など（互換エイリアス無し。`normalizeVec3` は名前はそのままで
+> 引数が `Vec3` オブジェクトに変わった）。本チュートリアルで該当したのは **2-09 の `mat4Compose`（thin instance の配置行列）1 か所**で、
+> `composeMat4` へ差し替えた（引数の並びは同じ）。
+>
+> ③**ライトが完全な `SceneNode` になった**（v1.30.0 / [#718](https://github.com/BabylonJS/Babylon-Lite/pull/718)、BREAKING）。全ライト種が標準の TRS と
+> `parent` / `children` を持ち、**`setParent(light, node)` が使える**ようになった。あわせてライトのローカル方向は
+> ワールド行列で変換後に**正規化**されるため、7-01「街灯を増やす」で回避していた
+> **「スケール 0.1 の親に付けたスポットライトが消灯する」問題は解消**した。7-01 の注記を訂正した
+> （サンプルは `parent` 直接代入／ワールド直置きのまま。どちらの書き方も v1.43.1 で有効）。
+>
+> ④その他の破壊的変更は本チュートリアルに無影響。`SceneNode.visible` が readonly 化され表示切り替えは `setMeshVisible` 経由に
+> （v1.37.0 / [#817](https://github.com/BabylonJS/Babylon-Lite/pull/817)）、同一サーフェスへの 2 つ目のシーンは暗黙合成されず `createOverlayScene` が必要に
+> （v1.38.1 / [#888](https://github.com/BabylonJS/Babylon-Lite/pull/888)、v1.40.1 / [#920](https://github.com/BabylonJS/Babylon-Lite/pull/920)。`createUtilityLayer` の引数も変更）、
+> `RenderTask.addMesh` → `addMeshToTask`（v1.31.0 / [#728](https://github.com/BabylonJS/Babylon-Lite/pull/728)）、`rebuildMaterial` の戻り値が
+> `void | Promise<void>` に（v1.31.1 / [#760](https://github.com/BabylonJS/Babylon-Lite/pull/760)。2-05 で名前を挙げているが呼び方は同じ）、
+> `getShaderUniform` がベクトル・行列を `Float32Array` で返すように（v1.31.1 / [#761](https://github.com/BabylonJS/Babylon-Lite/pull/761)）——いずれも本チュートリアル未使用。
+> NPE の `ParticleTextureSourceBlock` は `invertY` 省略時の既定が `false` になった（v1.42.0 / [#939](https://github.com/BabylonJS/Babylon-Lite/pull/939)）が、
+> 6-02・6-03 のグラフ JSON は `"invertY": false` を明示しているため影響なし。残りの BREAKING は別パッケージ
+> （`@babylonjs/lite-gl` / `@babylonjs/lite-compat`）と開発環境（Node.js 要件）のもの。
+> root barrel の export は **上記①②の改名に伴う 23 件の削除を除き追加のみ**（v1.28.0: 1,444 → v1.43.1: 2,212）。
+>
+> ⑤判定に影響しない主な追加機能：ArcRotate のキーボード操作 `enableArcRotateKeyboardControls` とポインタ割り当ての変更・
+> `projectWorldToScreen`（v1.29.0）、OpenUSD ローダー `loadUsd` とネイティブ easing（v1.31.1）、
+> 右手系ビルド（bundler の resolve condition `babylon-lite-rh`、v1.38.1 / [#871](https://github.com/BabylonJS/Babylon-Lite/pull/871)。Playground ベースの本チュートリアルは
+> 既定の左手系のままなので glTF ルートの x 反転に関する注意は引き続き有効）、SSAO（v1.38.1）、メッシュ単位の不透明度
+> `setMeshOpacity`（v1.38.2）、キーフレーム編集 API（v1.40.1）、シーンの GLB 書き出し `exportSceneAsGlb`（v1.43.0）、
+> ボリューメトリックフォグ・SSR・`whenSceneBuildsComplete`（v1.43.1）。また `addToScene` の後・`registerScene` の前に
+> `mesh.material` を代入したメッシュが描画されない不具合が直った（v1.35.0 / [#818](https://github.com/BabylonJS/Babylon-Lite/pull/818)。**デフォルトマテリアルが無く、
+> マテリアル未設定のメッシュは描画されない**点は v1.43.1 でも同じ）。
+>
+> ⑥**Babylon.js 互換レイヤー [`@babylonjs/lite-compat`](https://www.npmjs.com/package/@babylonjs/lite-compat) が安定版になった**
+> （v1.39.1〜。それ以前は `-preview` 版のみ）。`Scene` / `MeshBuilder` / `ArcRotateCamera` などクラスベースの Babylon.js 形 API を
+> Lite の公開 API の上に実装した opt-in パッケージで、bundler プラグインにより `@babylonjs/core` の import をそのまま差し向けられる。
+> 本表で「ネイティブ API に無い」とした `Mesh.MergeMeshes`・`FollowCamera`・`SpriteManager` / `Sprite` は compat 側に実装がある
+> （GUI・WebXR・従来型パーティクル・polygon 系ビルダーは compat でも対象外）。
+> **本表の判定は従来どおりネイティブの `@babylonjs/lite` API 基準**であり、compat は「書き換えずに移行する」別ルートという位置づけ。
+>
+> ⑦`MergeMeshes` / `FollowCamera` / `intersectsMesh` / `movePOV` / `createLathe` / `ExtrudePolygon` /
+> `material.wireframe` / GUI（`AdvancedDynamicTexture`）/ box の `faceUV` / `SpriteManager` はネイティブ API では
+> **v1.43.1 でも未実装のまま**で、WebXR も引き続きドラフト仕様 `XRGPUBinding` 前提（ソースの「実装済みブラウザ無し」という記述も同じ）のため、
+> △・✕ の判定はいずれも据え置き。
+>
 > **v1.15.0 → v1.28.0 の主な変化（本表への影響）**：**判定は全章据え置きだが、破壊的変更により
 > 5-01 のサンプルコードを 1 行差し替え、7 章（2-05 / 2-06 / 3-01 / 3-07 / 4-01 / 7-03 / 8-03）の注記を訂正した**。
-> Lite の最新版は **v1.28.0**（npm の `latest` タグも `1.28.0`。誤リリースされた `2.0.0` は依然として欠番のまま npm の
-> versions 一覧に残っているので注意）。この 13 リリース分で本チュートリアルに関係する変化は次のとおり。
+> （当時の最新版は v1.28.0。）この 13 リリース分で本チュートリアルに関係する変化は次のとおり。
 >
 > ①**Standard マテリアルの任意テクスチャが代入禁止になった**（v1.22.0 /
 > [#554](https://github.com/BabylonJS/Babylon-Lite/pull/554)、BREAKING）。`emissiveTexture` / `bumpTexture` /
