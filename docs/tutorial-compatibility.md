@@ -175,9 +175,11 @@ if (walk) walk.speedRatio = 1.0; // AnimationGroup は既定で自動再生・lo
 > 誤リリースされた `2.0.0` は依然として欠番のまま versions 一覧に残っている）。
 > 確認は、全章の TypeScript コードブロック 69 個と参照している Playground スニペット 47 本を **v1.28.0 / v1.43.1 双方の
 > 型定義で型チェックして差分を取り**、CHANGELOG の BREAKING CHANGES 14 件を該当 PR・ソースと照合する方法で行った
-> （実機での再実行とスニペットの保存し直しは未実施。**旧 API のまま保存されているスニペット 7 本**は最新版エンジンでは
-> import エラーになるため、プレビューとリンクを**バージョン別 Playground**（`liteplayground.babylonjs.com/v/<バージョン>/…`。
-> 改名前の `1.28.0` / `1.39.0`、5-01 は `1.17.0`）に固定し、各章に注記を付けた）。
+> （**旧 API のまま保存されていたスニペット 7 本**は最新版エンジンでは import エラーになるため、当初はプレビューとリンクを
+> **バージョン別 Playground**（`liteplayground.babylonjs.com/v/<バージョン>/…`。改名前の `1.28.0` / `1.39.0`、5-01 は `1.17.0`）に
+> 固定していたが、その後 **7 本とも新 API で保存し直し**（2-09 → `X79RM0/v/11`、3-01 → `BY4KF1/v/9`、5-01 → `DQXJD5/v/10`、
+> 5-03 → `DQXJD5/v/11`・`v/12`、8-01 → `O42L06/v/4`、8-02 → `O42L06/v/5`）、v1.43.1 の型チェックと同版エンジンでのローカル実行（WebGPU 描画）を確認したうえで
+> プレビューとリンクを固定なしの新バージョンへ差し替えた。旧版は各章の注記からバージョン別 Playground で参照できる）。
 >
 > ①**ビルボードのシーン登録関数が統合・改名された**（v1.39.3 / [#907](https://github.com/BabylonJS/Babylon-Lite/pull/907)、BREAKING）。
 > `addFacingBillboardSystem` / `addAxisLockedBillboardSystem` は **`addBillboardSystemToScene(scene, system)` の 1 本**になり、

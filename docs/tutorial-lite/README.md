@@ -176,7 +176,7 @@ main().catch((err) => console.error(err));
 
 > 注記：各章の API 名・シグネチャは Babylon Lite v1.43.1 の[リポジトリ](https://github.com/BabylonJS/Babylon-Lite)ソースで確認済みです（各章冒頭の「vX.Y ソースで確認」は当時の確認記録）。
 >
-> **v1.28.0 → v1.43.1 では API 改名（破壊的変更）に 2 種類該当します。** コードは差し替え済みです。**旧 API のまま保存されている Playground スニペット**は最新版エンジンでは import エラーになるため、プレビューとリンクを**バージョン別 Playground（`https://liteplayground.babylonjs.com/v/<バージョン>/…`）に固定**しています（該当章に注記あり）。
+> **v1.28.0 → v1.43.1 では API 改名（破壊的変更）に 2 種類該当します。** コードは差し替え済みで、**旧 API のまま保存されていた Playground スニペット 7 本も新 API で保存し直し**、プレビューとリンクを最新版エンジンで動く新バージョンへ差し替えました（旧版は各章の注記から**バージョン別 Playground（`https://liteplayground.babylonjs.com/v/<バージョン>/…`）**で参照できます）。
 >
 > - **v1.39.3**：ビルボードのシーン登録が `addFacingBillboardSystem` / `addAxisLockedBillboardSystem` → **`addBillboardSystemToScene(scene, system)`** に統合 — [5-03](./05-environment/5-03-sprite-trees.md)・[8-01](./08-cameras/8-01-look-around.md)・[8-02](./08-cameras/8-02-follow-character.md)（説明のみ [3-01](./03-animation/3-01-mesh-parents.md)）
 > - **v1.29.0**：数学 API の改名（`mat4Compose` → **`composeMat4`** など）— [2-09](./02-village/2-09-copying-meshes.md)

@@ -295,15 +295,14 @@ main().catch((error: unknown) => {
 
 ## 動作サンプル
 
-<iframe src="https://liteplayground.babylonjs.com/v/1.39.0/snippet/O42L06/v/2?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/snippet/O42L06/v/4?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 8-01 見回す（キャラを追う肩越しカメラ）"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground・エンジン v1.39.0 固定）: https://liteplayground.babylonjs.com/v/1.39.0/snippet/O42L06/v/2
-> — このスニペットは **v1.39.2 以前の `addFacingBillboardSystem` のまま**保存されているため、プレビューとリンクは
-> **バージョン別 Playground（`/v/1.39.0/`）に固定**しています（v1.39.3 で `addBillboardSystemToScene` に改名され、
-> 最新版エンジンでは import エラーになるため。上記コードが最新版に対する正です）。
+> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/O42L06/v/4
+> — v1.39.3 の改名（`addFacingBillboardSystem` → `addBillboardSystemToScene`）に合わせて保存し直した版です。
+> 改名前の版は [v/2](https://liteplayground.babylonjs.com/v/1.39.0/snippet/O42L06/v/2)（エンジン v1.39.0 固定）に残しています。
 >
 > 村を巡回する Xbot を肩越しのカメラが追いかけ、周囲にヤシの木スプライトを 1000 本配置します。Lite にキャラへの直接親子付けは不向き（ミラー空間でカリングが崩れる）なので、**毎フレーム `camera.target` をキャラのワールド位置へ更新**し、**転回時に `camera.alpha -= Δyaw`** することで本家 `camera.parent = dude` と同じ肩越し追従（＋マウス操作）を再現します。木は `loadSpriteAtlas` ＋ `createFacingBillboardSystem` でカメラ正対ビルボードとして描きます。
 

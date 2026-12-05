@@ -87,15 +87,14 @@ async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Pr
 }
 ```
 
-<iframe src="https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/7?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/snippet/DQXJD5/v/11?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 5-03 木のスプライト"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground・エンジン v1.39.0 固定）: https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/7
-> — このスニペットは **v1.39.2 以前の `addFacingBillboardSystem` のまま**保存されているため、プレビューとリンクは
-> **バージョン別 Playground（`/v/1.39.0/`）に固定**しています（v1.39.3 で `addBillboardSystemToScene` に改名され、
-> 最新版エンジンでは import エラーになるため。上記コードが最新版に対する正です）。
+> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/DQXJD5/v/11
+> — v1.39.3 の改名（`addFacingBillboardSystem` → `addBillboardSystemToScene`）に合わせて保存し直した版です。
+> 改名前の版は [v/7](https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/7)（エンジン v1.39.0 固定）に残しています。
 >
 > 本家の `Sprite` は既定サイズ 1 相当ですが、そのままだと村に対して大きいので `sizeWorld = [1, 2]` に縮めています。
 
@@ -182,13 +181,13 @@ onBeforeRender(scene, (deltaMs: number) => {
 });
 ```
 
-<iframe src="https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/8?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/snippet/DQXJD5/v/12?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 5-03 木のスプライト / スプライトのアニメーション"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground・エンジン v1.39.0 固定）: https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/8
-> — こちらも **v1.39.2 以前の `addFacingBillboardSystem` のまま**保存されているため、`/v/1.39.0/` に固定しています（上記コードが最新版に対する正です）。
+> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/DQXJD5/v/12
+> — こちらも `addBillboardSystemToScene` に合わせて保存し直した版です（改名前の版は [v/8](https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/8)・エンジン v1.39.0 固定）。
 >
 > `gridSize` は木のときと同じく**セルのピクセルサイズ**です。`[128, 76]` はシート 1 コマの大きさで、
 > 画像全体（640×304）が自動的に 20 フレームへ分割されます。20 フレームのうち `0`〜`16` を使います。

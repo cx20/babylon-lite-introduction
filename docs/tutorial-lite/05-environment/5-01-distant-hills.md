@@ -225,14 +225,14 @@ async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Pr
 }
 ```
 
-<iframe src="https://liteplayground.babylonjs.com/v/1.17.0/snippet/DQXJD5/v/3?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/snippet/DQXJD5/v/10?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 5-01 遠くの丘 / 地面のテクスチャ仕上げ"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground・エンジン v1.17.0 固定）: https://liteplayground.babylonjs.com/v/1.17.0/snippet/DQXJD5/v/3
-> — このスニペットは **v1.21.0 以前の `groundMat.opacityTexture = …` のまま**保存されているため、プレビューとリンクは
-> **バージョン別 Playground（`/v/1.17.0/`）に固定**しています（上記コードが最新版に対する正です）。
+> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/DQXJD5/v/10
+> — v1.22.0 のセッター化（`groundMat.opacityTexture = …` → `setStandardOpacityTexture(groundMat, …)`）に合わせて保存し直した版です。
+> 直接代入のままの旧版は [v/3](https://liteplayground.babylonjs.com/v/1.17.0/snippet/DQXJD5/v/3)（エンジン v1.17.0 固定）に残しています。
 >
 > `largeGround.position.y = -0.01` は本家どおりで、2 枚の地面が同一平面で重なる Z-fighting を避けるためのものです。
 > opacity テクスチャを割り当て忘れると、村地面の透明部分がアルファテストで抜けるだけになり、
