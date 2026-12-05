@@ -10,7 +10,13 @@
 1. **`loadSpriteAtlas(engine, url, { gridSize })`** で画像からアトラスを作る
 2. **`createFacingBillboardSystem(atlas, opts)`** でシステムを作る（`facing` = 常時カメラ正対＝本家 `SpriteManager` 相当）
 3. **`addBillboardSprite(system, { position, sizeWorld })`** で 1 本ずつ追加する
-4. **`addFacingBillboardSystem(scene, system)`** でシーンへ登録する
+4. **`addBillboardSystemToScene(scene, system)`** でシーンへ登録する
+
+> ⚠️ **v1.39.3 で登録関数が改名されました**（[#907](https://github.com/BabylonJS/Babylon-Lite/pull/907)、BREAKING）—
+> 以前は向きごとに `addFacingBillboardSystem` / `addAxisLockedBillboardSystem` と分かれていましたが、
+> **`addBillboardSystemToScene(scene, system)` の 1 本に統合**されました（旧名は互換エイリアス無しで削除）。
+> 対になる `removeBillboardSystemFromScene` / `getSceneBillboardSystems` / `onSceneBillboardSystemsChanged` も追加されています。
+> システムを**作る**側の `createFacingBillboardSystem` / `createAxisLockedBillboardSystem` は変わりません。
 
 スプライトに使う画像 `palm.png`（透過付き・縦長 512×1024）:
 
@@ -29,7 +35,7 @@
   `pivot: [0.5, 1]`（下端＝幹の根元）を指定します。`pivot` の縦はテクスチャ座標（`0` = 画像上端、`1` = 下端）です。
 - **スプライトはシーン直下**なので、glTF ルートの x 軸 `-1` 反転（→ [4-01](../04-collisions/4-01-car-crash.md)）は掛かりません。木はワールド座標そのままです。
 
-追加 import：`loadSpriteAtlas, createFacingBillboardSystem, addBillboardSprite, addFacingBillboardSystem, billboardBlendCutout`
+追加 import：`loadSpriteAtlas, createFacingBillboardSystem, addBillboardSprite, addBillboardSystemToScene, billboardBlendCutout`
 
 ```typescript
 const PALM_URL = "https://playground.babylonjs.com/textures/palm.png";
@@ -75,18 +81,21 @@ async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Pr
     });
   }
 
-  addFacingBillboardSystem(scene, treeSystem);
+  addBillboardSystemToScene(scene, treeSystem);   // v1.39.3〜（旧 addFacingBillboardSystem）
 
   return scene;
 }
 ```
 
-<iframe src="https://liteplayground.babylonjs.com/snippet/DQXJD5/v/7?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/7?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 5-03 木のスプライト"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/DQXJD5/v/7
+> 動作確認済みサンプル（Lite Playground・エンジン v1.39.0 固定）: https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/7
+> — このスニペットは **v1.39.2 以前の `addFacingBillboardSystem` のまま**保存されているため、プレビューとリンクは
+> **バージョン別 Playground（`/v/1.39.0/`）に固定**しています（v1.39.3 で `addBillboardSystemToScene` に改名され、
+> 最新版エンジンでは import エラーになるため。上記コードが最新版に対する正です）。
 >
 > 本家の `Sprite` は既定サイズ 1 相当ですが、そのままだと村に対して大きいので `sizeWorld = [1, 2]` に縮めています。
 
@@ -95,7 +104,7 @@ async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Pr
 `createFacingBillboardSystem` は常にカメラへ正対します（ピッチも追従）。木のように **上下方向は立たせたまま、
 水平方向だけカメラを向かせたい**場合は、Y 軸ロック版を使います。
 
-追加 import：`createAxisLockedBillboardSystem, addBillboardSpriteIndex, addAxisLockedBillboardSystem`
+追加 import：`createAxisLockedBillboardSystem, addBillboardSpriteIndex, addBillboardSystemToScene`
 
 ```typescript
 const trees = createAxisLockedBillboardSystem(palmAtlas, [0, 1, 0], { capacity: 1000 });   // Y 軸ロック
@@ -109,7 +118,7 @@ const addTree = (x: number, z: number) =>
 
 for (let i = 0; i < 200; i++) addTree(Math.random() * -40 - 10, Math.random() * 60 - 30);
 for (let i = 0; i < 200; i++) addTree(Math.random() *  40 + 10, Math.random() * 60 - 30);
-addAxisLockedBillboardSystem(scene, trees);
+addBillboardSystemToScene(scene, trees);   // v1.39.3〜（旧 addAxisLockedBillboardSystem）。登録関数は facing と共通
 ```
 
 > `addBillboardSprite` はハンドルを返し、`addBillboardSpriteIndex` はインデックスを返します。あとから
@@ -159,7 +168,7 @@ const ufoHandle = addBillboardSprite(ufoSystem, {
   sizeWorld: [2, 1],
   frame: 0,
 });
-addFacingBillboardSystem(scene, ufoSystem);
+addBillboardSystemToScene(scene, ufoSystem);
 
 // 本家 playAnimation(0, 16, true, 125) 相当
 const spriteAnim = createSpriteAnimationManager();
@@ -173,12 +182,13 @@ onBeforeRender(scene, (deltaMs: number) => {
 });
 ```
 
-<iframe src="https://liteplayground.babylonjs.com/snippet/DQXJD5/v/8?embed=runner&embedOrigin=https://cx20.github.io"
+<iframe src="https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/8?embed=runner&embedOrigin=https://cx20.github.io"
         title="Babylon Lite Playground: 5-03 木のスプライト / スプライトのアニメーション"
         loading="lazy" allow="fullscreen"
         style="width: 100%; height: 480px; border: 0"></iframe>
 
-> 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/DQXJD5/v/8
+> 動作確認済みサンプル（Lite Playground・エンジン v1.39.0 固定）: https://liteplayground.babylonjs.com/v/1.39.0/snippet/DQXJD5/v/8
+> — こちらも **v1.39.2 以前の `addFacingBillboardSystem` のまま**保存されているため、`/v/1.39.0/` に固定しています（上記コードが最新版に対する正です）。
 >
 > `gridSize` は木のときと同じく**セルのピクセルサイズ**です。`[128, 76]` はシート 1 コマの大きさで、
 > 画像全体（640×304）が自動的に 20 フレームへ分割されます。20 フレームのうち `0`〜`16` を使います。

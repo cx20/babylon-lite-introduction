@@ -43,7 +43,7 @@ house.material = houseMat;
 
 > 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/X79RM0/v/5
 >
-> Lite の `StandardMaterial` は各種テクスチャに対応します（v1.28.0 のソースで確認）。
+> Lite の `StandardMaterial` は各種テクスチャに対応します（v1.43.1 のソースで確認）。
 > **本章で使う `diffuseTexture` だけが従来どおりの代入**で、**それ以外の任意テクスチャは v1.22.0 でセッター関数に変わりました**
 > （代入は**コンパイルエラー**。拡張の登録をスキップして「何も描かれない」事態を防ぐための変更で、互換シムはありません）：
 >

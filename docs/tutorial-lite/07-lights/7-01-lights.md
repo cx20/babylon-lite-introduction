@@ -6,12 +6,13 @@
 
 本家の「Light the Night」は、押し出しで街灯のポールを作り、電球（球）とスポットライトを電球に親子付けして、半球光を暗めにします。Lite でも**スポットライト・シェイプの押し出し・親子付け**が揃っているので同じことができます（判定は ○）。
 
-**Lite 対応方針**（v1.9 ソースで確認）：
+**Lite 対応方針**（v1.9 ソースで確認。v1.43.1 で再確認し、(C) のライト親子付けが v1.30.0 で改善された旨を追記）：
 
 - **(A) スポットライト** — 本家 `new SpotLight(name, position, direction, angle, exponent)` は `createSpotLight(position, direction, angle, exponent, intensity)`。引数の意味は同じ（`angle`＝広がり、`exponent`＝減衰）。色は `diffuse` に `[r, g, b]` を代入（本家 `Color3.Yellow()` = `[1, 1, 0]`）。`addToScene` で登録します。
 - **(B) シェイプの押し出し** — 本家 `MeshBuilder.ExtrudeShape({ cap, shape, path, scale })` は `createExtrudeShape(engine, { shape, path, scale, cap })`。`cap` は `CAP_END` 定数をそのまま使い、`shape` / `path` は `Vec3` の配列です。
 - **(C) 親子付け** — メッシュ同士は本家 `child.parent = parent` に相当する `setParent(child, parent)`（ワールド変換を保持したまま親子関係を張る）。
-  ただし**ライトは例外**です。`setParent` は内部で `rotationQuaternion` / `scaling` を書き込みますが、ライトはそれらを持たないため `setParent` では落ちます。ライトは **`parent` プロパティを直接代入**すると `worldMatrix` が親を反映して追従します。
+  ただし本サンプル執筆時（〜v1.29.0）は**ライトが例外**でした。`setParent` は内部で `rotationQuaternion` / `scaling` を書き込みますが、当時のライトはそれらを持たず `setParent` では落ちたため、ライトは **`parent` プロパティを直接代入**して `worldMatrix` に親を反映させています。
+  > ✅ **v1.30.0 でライトは完全な `SceneNode` になりました**（[#718](https://github.com/BabylonJS/Babylon-Lite/pull/718)）— 全ライト種が標準の TRS・`parent` / `children` を持ち、**`setParent(light, node)` がそのまま使えます**（ワールド変換を保持して付け替え）。`parent` の直接代入も引き続き有効で（こちらは親ローカル基準の素の親子付け）、本サンプルはこの書き方のまま残しています。
 - 半球光は暗めに（`createHemisphericLight(direction, 0.5)`）。電球は自己発光させるため `emissiveColor` に黄色を入れます。
 
 ## メインコード
@@ -92,9 +93,9 @@ async function createScene(engine: EngineContext, canvas: HTMLCanvasElement): Pr
     // メッシュ同士(bulb→lamp)は setParent（ワールド変換保持＝TRS 分解して復元）。
     bulb.position.set(2, 10.5, 0);
     setParent(bulb, lamp);
-    // ライトは rotationQuaternion/scaling を持たず setParent は使えない
-    // （setParent は TRS を書き込むためライトで落ちる）。ライトは parent プロパティ
-    // を直接代入すれば worldMatrix が親を反映して追従する。position は親ローカル
+    // ライトは parent プロパティを直接代入して bulb のローカル原点へ接続する
+    // （〜v1.29.0 はライトが TRS を持たず setParent で落ちた。v1.30.0 以降は
+    //   setParent(lampLight, bulb) でも可）。直接代入だと position は親ローカル
     // 基準になるので、電球の原点(=ローカル0)から direction(0,-1,0)方向へ照らす。
     lampLight.position.set(0, 0, 0);
     lampLight.parent = bulb;
@@ -132,7 +133,7 @@ main().catch((error: unknown) => {
 
 > 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/QS4ZRZ/v/0
 >
-> 押し出したポールの先に電球を親子付けし、その電球にスポットライトを親子付けしています。メッシュ同士は `setParent`、ライトは `parent` 直接代入と使い分けるのがポイントです。
+> 押し出したポールの先に電球を親子付けし、その電球にスポットライトを親子付けしています。メッシュ同士は `setParent`、ライトは `parent` 直接代入と使い分けています（v1.30.0 以降はライトにも `setParent` が使えます）。
 
 ## 街灯を増やす (More Street Lights)
 
@@ -146,6 +147,8 @@ main().catch((error: unknown) => {
 - **(C) `maxSimultaneousLights`** — Lite には**ありません**。本家は1メッシュに当たるライト数の上限を 5 に上げますが、Lite は `MAX_LIGHTS=16` でシーンの全ライトが全メッシュに当たるため、この設定は不要です。
 
 **スポットライトはワールド空間に直接置く（親子付けしない）**：ライトを `bulb` に親子付けすると、`bulb` が継承する `lamp` のスケール 0.1 で「方向ベクトル」が縮み、Lite のコーン判定（正規化しない `dot` vs `cosHalfAngle`）が常に失敗して**消灯**します。街灯は静的なので、`bulb` のワールド位置（`worldMatrix` の `w[12], w[13], w[14]`）を読み、そこにワールド空間の下向きスポットライトを置きます。
+
+> ✅ **この消灯は v1.30.0 で修正されました** — [#718](https://github.com/BabylonJS/Babylon-Lite/pull/718) でライトのローカル方向はワールド行列で変換したうえで**正規化して**シェーダへ渡されるようになり（ソースにも *"Parent scale must not change lighting intensity or spotlight cone tests"* と明記）、スケール付きの親にライトを付けてもコーン判定は崩れません。**v1.30.0 以降は本家どおり `bulb` へ親子付けする書き方も可能**です。街灯は静的で追従が要らないため、本サンプルは検証済みのワールド直置き版のまま残しています。
 
 ```typescript
 import {
@@ -246,8 +249,9 @@ function findInContainer(container: AssetContainer, namePart: string): SceneNode
  * 指定した街灯(lamp)の bulb のワールド位置を読み、そこに【ワールド空間の】
  * 下向きスポットライトを置いて点灯する。
  *
- * ※ライトを bulb に親子付けしない理由: bulb は lamp のスケール0.1を継承する。
- *   Lite のスポット方向はワールド行列の列2をそのまま使い（正規化しない）、
+ * ※ライトを bulb に親子付けしない理由（〜v1.29.0。v1.30.0 で方向が正規化され解消）:
+ *   bulb は lamp のスケール0.1を継承する。
+ *   当時の Lite のスポット方向はワールド行列の列2をそのまま使い（正規化しない）、
  *   親のスケール0.1で方向長が0.1に縮む→コーン判定 dot が最大0.1にしかならず
  *   cosHalfAngle(≈0.309)を超えられず常に消灯になる。ワールド空間に直接置けば
  *   方向(0,-1,0)が正しい長さを保ち、地面が照らされる。街灯は静的なので
@@ -339,7 +343,7 @@ main().catch((error: unknown) => {
 
 > 動作確認済みサンプル（Lite Playground）: https://liteplayground.babylonjs.com/snippet/QS4ZRZ/v/1
 >
-> `lamp.babylon` を読み込み、`cloneTransformNode` で 4 本に増やして村へ配置し、各街灯にスポットライトを点灯させています。Lite 固有のハマりどころは、**`.babylon` の `geometries` インライン化**と、**スポットライトを親子付けせずワールド空間に置く**ことの 2 点です。
+> `lamp.babylon` を読み込み、`cloneTransformNode` で 4 本に増やして村へ配置し、各街灯にスポットライトを点灯させています。Lite 固有のハマりどころは、**`.babylon` の `geometries` インライン化**と、**スポットライトを親子付けせずワールド空間に置く**ことの 2 点です（後者は v1.30.0 で不要になりました）。
 
 ---
 
